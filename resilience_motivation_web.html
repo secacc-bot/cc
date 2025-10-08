@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Resilience</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #fce7f3;
+      color: #333;
+      text-align: center;
+      transition: background-color 1s ease;
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    button {
+      margin-top: 40px;
+      background-color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffe4e6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="quote"></h1>
+    <button onclick="nextQuote()">Next</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "You’ve survived 100% of your bad days so far — that’s something.",
+      "Healing isn’t always pretty, but it’s always worth it.",
+      "Take a deep breath. You’re doing better than you think.",
+      "Growth takes time. Be patient with your own story.",
+      "You can rest without giving up.",
+      "Little steps are still steps. Keep moving.",
+      "Resilience isn’t about never falling — it’s about standing up again.",
+      "You are allowed to outgrow versions of yourself that no longer fit.",
+      "It’s okay to start over. It means you’re brave enough to try again.",
+      "The storm doesn’t last forever. The sun’s already on its way."
+    ];
+
+    const colors = [
+      "#fce7f3", // pink
+      "#e0f2fe", // blue
+      "#fef9c3", // yellow
+      "#dcfce7", // green
+      "#fae8ff", // purple
+      "#ffe4e6", // rose
+      "#ccfbf1", // mint
+      "#fde68a", // peach
+      "#f3e8ff", // lavender
+      "#fff7ed"  // cream
+    ];
+
+    let index = 0;
+
+    function showQuote(i) {
+      const quote = document.getElementById('quote');
+      quote.style.opacity = 0;
+      setTimeout(() => {
+        quote.textContent = quotes[i];
+        document.body.style.backgroundColor = colors[i];
+        quote.style.animation = 'fadeIn 1s forwards';
+      }, 300);
+    }
+
+    function nextQuote() {
+      index = (index + 1) % quotes.length;
+      showQuote(index);
+    }
+
+    // initial load
+    showQuote(index);
+  </script>
+</body>
+</html>
